@@ -3,17 +3,17 @@ import authUser from "../../appwrite/auth";
 import { login } from "../../store/authpage";
 import { useDispatch } from "react-redux";
 import { useForm } from "react-hook-form";
-import { Link,useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { Logo, Button, Input } from "../index";
 function Signin() {
   const { register, handleSubmit } = useForm();
   const navigate = useNavigate();
   const [error, setError] = useState("");
   const dispatch = useDispatch();
-  const Sign =  async(data) => {
+  const Sign = async (data) => {
     setError("");
     console.log("error h ot mile bhi , bug h ");
-    
+
     try {
       const create = await authUser.createAccount(data);
       if (create) {
@@ -21,9 +21,8 @@ function Signin() {
         if (userData) {
           dispatch(login(userData));
           // navigate = '/';
-          navigate('/')
+          navigate("/");
         }
-        
       }
     } catch (error) {
       setError(error.message);
@@ -53,8 +52,9 @@ function Signin() {
         </p>
         {error && <p className="text-red-600 mt-8 text-center">{error}</p>}
         <form onSubmit={handleSubmit(Sign)}>
-          <div className='space-y-5'>
+          <div className="space-y-5">
             <Input
+              // ref={ref}
               label="Full Name: "
               placeholder="Enter your full Name here..."
               type="text"
@@ -63,6 +63,7 @@ function Signin() {
               })}
             />
             <Input
+              // ref={ref}
               label="Email: "
               placeholder="Enter your valid Email here...."
               type="email"
@@ -91,12 +92,13 @@ function Signin() {
                 },
               })}
             />
-            <Button type="submit" className="w-full">Create Account</Button>
+            <Button type="submit" className="w-full">
+              Create Account
+            </Button>
           </div>
         </form>
       </div>
     </div>
   );
 }
-
 export default Signin;

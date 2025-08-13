@@ -6,7 +6,7 @@ export class Data{
     bucket;
     constructor(){
         this.client
-            .setEndpoint(conf.appwrite_Project_Url)
+            .setEndpoint(conf.appwriteProjectUrl)
             .setProject(conf.appwrite_Project_Id);
         this.databases=new Databases(this.client);
         this.bucket=new Storage(this.client);

@@ -5,7 +5,7 @@ export class AuthUser{
      account;
      constructor(){
         this.client
-            .setEndpoint(conf.appwrite_Project_Url)
+            .setEndpoint(conf.appwriteProjectUrl)
             .setProject(conf.appwrite_Project_Id);
         this.account=new Account(this.client);
      }

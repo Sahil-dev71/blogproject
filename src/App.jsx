@@ -5,6 +5,7 @@ import { Footer,Header } from './components/index'
 import authUser from './appwrite/auth.js'
 import { login, logout } from './store/authpage';
 import { Outlet } from 'react-router'
+import conf from './conf/conf.js'
 
 function App() {
   const [loader,setLoader]=useState(true);
